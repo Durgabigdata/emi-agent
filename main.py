@@ -8,8 +8,10 @@ from tools import calculate_emi
 # ---------------- CONFIG ----------------
 load_dotenv()
 
+api_key = st.secrets.get("OPENROUTER_API_KEY", os.getenv("OPENROUTER_API_KEY"))
+
 client = OpenAI(
-    api_key=os.getenv("OPENROUTER_API_KEY"),
+    api_key=api_key,
     base_url="https://openrouter.ai/api/v1"
 )
 
